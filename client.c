@@ -7,10 +7,12 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "chat.h"
+
 int main() {
-  const char *hostName = "127.0.0.1";
-  const char *portNumber = "6969";
-  int clientSocket;
+  const char *host_name = "127.0.0.1";
+  const char *port_number = "6969";
+  int client_socket;
 
   struct addrinfo hints;
   memset(&hints, 0, sizeof(hints));
@@ -20,7 +22,7 @@ int main() {
 
   hints.ai_socktype = SOCK_STREAM;
 
-  if ((getaddrinfo(hostName, portNumber, &hints, &result)) != 0) {
+  if ((getaddrinfo(host_name, port_number, &hints, &result)) != 0) {
     perror("Failed to get address info.");
     return EXIT_FAILURE;
   }
@@ -28,29 +30,30 @@ int main() {
   printf("Client socket translated.\n");
 
   for (record = result; record != NULL; record = record->ai_next) {
-    clientSocket = socket(record->ai_family, record->ai_socktype, record->ai_protocol);
-    if (clientSocket == -1) continue;
-    if (connect(clientSocket, record->ai_addr, record->ai_addrlen) != -1) break;
-    close(clientSocket);
+    client_socket = socket(record->ai_family, record->ai_socktype, record->ai_protocol);
+    if (client_socket == -1) continue;
+
+    // connect to the first socket we can find
+    if (connect(client_socket, record->ai_addr, record->ai_addrlen) != -1) break;
+    close(client_socket);
   }
 
   if (record == NULL) {
     perror("Failed to connect to client socket.");
     return EXIT_FAILURE;
   }
+  printf("Client socket created and connected.\n");
 
-  printf("Client socket creaetd and connected.\n");
-  char *message = "Hi hello world network";
-
-  if (send(clientSocket, message, strlen(message), 0) == -1) {
-    perror("Failed to send message.");
-    return EXIT_FAILURE;
-  } else {
-    printf("Client message sent successfully.\n");
-  }
+  char *message = "Hi Hello From Client.";
+  ChatState chat_state = {
+    .chat_turn = CLIENT,
+    .chat_in_progress = 1,
+    .chat_user = CLIENT
+  };
+  int chat_result = chat(client_socket, &chat_state);
 
   freeaddrinfo(result);
-  close(clientSocket);
+  close(client_socket);
 
   return EXIT_SUCCESS;
 }

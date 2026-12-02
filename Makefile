@@ -1,10 +1,10 @@
 all: server client
 
-server: server.c
-	clang -o server server.c
+server: server.c chat.c chat.h
+	clang -o server server.c chat.c
 
-client: client.c
-	clang -o client client.c
+client: client.c chat.c chat.h
+	clang -o client client.c chat.c
 
 clean:
 	rm -f server client
