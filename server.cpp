@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "chat.h"
+#include "chat.hpp"
 
 int main() {
   size_t buffer_size = 1000;
@@ -65,12 +65,12 @@ int main() {
   }
   printf("Client accepted.\n");
 
-
   ChatState chat_state = {
-    .chat_turn = CLIENT,
-    .chat_in_progress = 1,
-    .chat_user = SERVER,
+      .chat_turn = User::Client,
+      .chat_in_progress = 1,
+      .chat_user = User::Server,
   };
+
   int chat_result = chat(client_socket, &chat_state);
 
   // close the client_socket after its used

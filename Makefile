@@ -1,10 +1,10 @@
 all: server client
 
-server: server.c chat.c chat.h
-	clang -o server server.c chat.c
+server: server.cpp chat.cpp chat.hpp
+	clang++ -std=c++20 -o server server.cpp chat.cpp
 
-client: client.c chat.c chat.h
-	clang -o client client.c chat.c
+client: client.cpp chat.cpp chat.hpp
+	clang++ -std=c++20 -o client client.cpp chat.cpp
 
 clean:
 	rm -f server client

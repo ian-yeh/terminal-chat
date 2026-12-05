@@ -1,13 +1,14 @@
-#include <stdlib.h>
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
 #include <netdb.h>
-#include <unistd.h>
+#include <netinet/in.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <string>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <unistd.h>
 
-#include "chat.h"
+#include "chat.hpp"
 
 int main() {
   const char *host_name = "127.0.0.1";
@@ -44,12 +45,14 @@ int main() {
   }
   printf("Client socket created and connected.\n");
 
-  char *message = "Hi Hello From Client.";
+  std::string message = "Hi Hello From Client.";
+
   ChatState chat_state = {
-    .chat_turn = CLIENT,
-    .chat_in_progress = 1,
-    .chat_user = CLIENT
+      .chat_turn = User::Client,
+      .chat_in_progress = 1,
+      .chat_user = User::Client,
   };
+
   int chat_result = chat(client_socket, &chat_state);
 
   freeaddrinfo(result);
