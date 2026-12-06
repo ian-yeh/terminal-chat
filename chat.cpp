@@ -27,7 +27,7 @@ int chat(int chat_socket, ChatState *chat) {
 
     if (chat->chat_turn == chat->chat_user) {
       std::string msg; // replaces char msg[200] and msg_len
-      std::cout << current_user << ": " << std::flush;
+      std::cout << current_user << ": ";
 
       if (!std::getline(std::cin, msg)) {
         chat->chat_in_progress = 0;
